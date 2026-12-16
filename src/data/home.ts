@@ -50,6 +50,7 @@ export const valueProps: ReadonlyArray<IconItem> = [
 ];
 
 export const whySmileWorks = {
+  eyebrow: "Why SmileWorks?",
   heading: "Support that feels like part of your practice.",
   lead: "We focus on the work behind the scenes so your in-office team can focus on patients. Every engagement is built around the way your practice already works.",
   points: [
