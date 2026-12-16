@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
-import { ctas, legalNav, mainNav } from "@/config/navigation";
+import { ctas, footerNav, legalNav, mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 
@@ -16,26 +16,29 @@ export function SiteFooter() {
   return (
     <footer className="surface-dark relative overflow-hidden border-t border-white/10">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-gold/10 blur-3xl" />
-      <div className="container-site relative py-16 md:py-20">
+      <div className="container-site2 relative py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo tone="dark" />
             <p className="mt-6 max-w-sm leading-relaxed text-copy-on-dark">
-              Dedicated remote professionals helping dental practices simplify operations, strengthen patient relationships and grow with confidence.
+            FDI-registered BPO in Nepal helping U.S. healthcare and dental practices run smoothly behind the scenes.
             </p>
-            <Link
+            {/* <Link
               href={ctas.consultation.href}
               className="mt-8 inline-flex items-center gap-2 rounded-sm font-display font-bold text-gold transition-colors hover:text-gold-soft"
             >
               {ctas.consultation.label}
               <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
+            </Link> */}
+            <p className="mt-6 max-w-sm leading-relaxed text-copy-on-dark font-bold italic">
+              "Great service should leave everyone smiling."
+            </p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className="type-eyebrow text-white">Company</h2>
             <ul className="mt-5 space-y-3">
-              {mainNav.map((link) => (
+              {footerNav.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
                     {link.label}
@@ -46,7 +49,7 @@ export function SiteFooter() {
           </nav>
 
           <div className="lg:col-span-3">
-            <h2 className="type-eyebrow text-white">Services</h2>
+            <h2 className="type-eyebrow text-white">Core Services</h2>
             <ul className="mt-5 space-y-3">
               {services.map((service) => (
                 <li key={service.id}>
@@ -60,10 +63,11 @@ export function SiteFooter() {
 
           <div className="lg:col-span-2">
             <h2 className="type-eyebrow text-white">Get in touch</h2>
-            <ul className="mt-5 space-y-3">
+            <p className="text-copy-on-dark font-semibold mt-5 text-sm!">U.S. Enquiries:</p>
+            <ul className="space-y-3">
               {contact.email && (
                 <li>
-                  <a href={`mailto:${contact.email}`} className={`${linkClass} items-center gap-2 break-all`}>
+                  <a href={`mailto:${contact.email}`} className={`${linkClass} text-sm! items-center gap-2 break-all`}>
                     <Mail aria-hidden="true" className="size-4 shrink-0" />
                     {contact.email}
                   </a>
@@ -71,7 +75,7 @@ export function SiteFooter() {
               )}
               {contact.phone && (
                 <li>
-                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={`${linkClass} items-center gap-2`}>
+                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={`${linkClass} text-sm! items-center gap-2`}>
                     <Phone aria-hidden="true" className="size-4 shrink-0" />
                     {contact.phone}
                   </a>
@@ -92,6 +96,11 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
+            </ul>
+            <p className="text-copy-on-dark font-semibold mt-3 text-sm!">Nepal Hubs:</p>
+            <ul>
+              <li className="text-copy-on-dark text-sm!"><span className="font-semibold">Pokhara Office:</span> Lakeside Road, Ward 6, Pokhara 33700</li>
+              <li className="text-copy-on-dark text-sm!"><span className="font-semibold">Kathmandu Office:</span> Lazimpat, Ward 2,Kathmandu 44600</li>
             </ul>
           </div>
         </div>

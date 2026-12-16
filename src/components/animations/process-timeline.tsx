@@ -56,7 +56,7 @@ export function ProcessTimeline({
         className={cn(
           "absolute",
           horizontal
-            ? "top-7 right-[16%] left-[16%] hidden h-px md:block"
+            ? "top-7 right-[12%] left-[12%] hidden h-px md:block"
             : "top-7 bottom-7 left-7 w-px",
           dark ? "bg-white/12" : "bg-line",
         )}
@@ -64,11 +64,11 @@ export function ProcessTimeline({
         <m.div
           data-reveal=""
           variants={lineVariants(horizontal ? "x" : "y")}
-          className={cn("h-full w-full bg-gold", horizontal ? "origin-left" : "origin-top")}
+          className={cn("h-full w-full bg-white", horizontal ? "origin-left" : "origin-top")}
         />
       </div>
 
-      <ol className={cn("relative grid gap-10", horizontal ? "md:grid-cols-3 md:gap-8" : "gap-8")}>
+      <ol className={cn("relative grid gap-10", horizontal ? "md:grid-cols-4 md:gap-8" : "gap-8")}>
         {steps.map((step, index) => (
           <m.li
             key={step.title}
@@ -80,7 +80,7 @@ export function ProcessTimeline({
               aria-hidden="true"
               className={cn(
                 "relative z-10 grid size-14 shrink-0 place-items-center rounded-full border font-display text-lg font-extrabold",
-                dark ? "border-white/15 bg-ink text-gold" : "border-line bg-white text-ink shadow-(--shadow-card)",
+                dark ? "border-white bg-ink text-white" : "border-line bg-white text-ink shadow-(--shadow-card)",
               )}
             >
               <span className="absolute inset-1.5 rounded-full bg-gold/15" />

@@ -7,7 +7,7 @@ export function SectionHeading({
   title,
   lead,
   align = "left",
-  tone = "light",
+  tone = "lightv2",
   id,
   className,
 }: {
@@ -16,7 +16,7 @@ export function SectionHeading({
   title: string;
   lead?: string;
   align?: "left" | "center";
-  tone?: "light" | "dark";
+  tone?: "light" | "lightv2" | "dark";
   id?: string;
   className?: string;
 }) {

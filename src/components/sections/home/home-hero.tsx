@@ -14,37 +14,48 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 export function HomeHero() {
   return (
-    <section aria-labelledby="hero-heading" className="surface-dark relative isolate overflow-hidden min-h-screen">
+    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden min-h-screen">
         {/* Background image */}
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat opacity-[0.14]"
+    className="pointer-events-none absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat"
     style={{
       backgroundImage: "url('/Consultant.jpg')",
     }}
   />
+  {/* Blur layer: blurs the left side, fades out in the middle */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-[-1] backdrop-blur-md lg:[mask-image:linear-gradient(to_right,black_25%,transparent_75%)]"
+/>
+
+{/* White layer: solid on the left, transparent by the middle */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-[-1] bg-white/75 lg:bg-transparent lg:bg-[linear-gradient(to_right,white_0%,rgb(255_255_255/0.9)_30%,rgb(255_255_255/0.5)_48%,transparent_75%)]"
+/>
       {/* <HeroBackdrop /> */}
-      <div className="container-site relative grid items-center gap-14 pt-[calc(var(--header-height)+3.5rem)] pb-20 md:pt-[calc(var(--header-height)+5rem)] md:pb-28 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site relative grid items-center gap-14 pt-[calc(var(--header-offset)+3.5rem)] pb-20 md:pt-[calc(var(--header-offset)+5rem)] md:pb-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <div className="hero-rise" style={delay(0)}>
-            <Eyebrow tone="dark">{hero.eyebrow}</Eyebrow>
+            <Eyebrow tone="light">{hero.eyebrow}</Eyebrow>
           </div>
-          <h1 id="hero-heading" className="type-display hero-rise mt-7 text-white" style={delay(100)}>
+          <h1 id="hero-heading" className="type-display hero-rise mt-7" style={delay(100)}>
             <HighlightedText text={hero.heading} tone="dark" />
           </h1>
-          <p className="type-lead hero-rise mt-7 max-w-xl text-copy-on-dark" style={delay(200)}>
+          <p className="type-lead hero-rise mt-7 max-w-xl" style={delay(200)}>
             {hero.lead}
           </p>
           <div className="hero-rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(300)}>
             <Magnetic>
-              <Button asChild size="lg" className="w-full sm:w-auto">
+              <Button asChild size="lg" className="text-white bg-primary! w-full sm:w-auto">
                 <Link href={ctas.consultation.href}>
                   {ctas.consultation.label}
                   <ArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover/button:translate-x-0.5" />
                 </Link>
               </Button>
             </Magnetic>
-            <Button asChild size="lg" variant="outline-light">
+            <Button asChild size="lg" variant="outline">
               <Link href={ctas.services.href}>{ctas.services.label}</Link>
             </Button>
           </div>

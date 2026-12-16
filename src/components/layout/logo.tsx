@@ -28,11 +28,11 @@ export function Logo({
         width={44}
         height={44}
         loading="eager"
-        className="size-10 rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo) group-hover:-rotate-6 sm:size-11"
+        className="h-11 rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo)"
       />
       <span className="flex flex-col leading-none" aria-hidden="true">
         <span className={cn("font-display text-[1.3rem] font-extrabold tracking-[-0.03em]", tone === "dark" ? "text-white" : "text-ink")}>
-          Smile<span className="text-gold">Works</span>
+          Smile<span className="text-blue">Works</span>
         </span>
         <span
           className={cn(

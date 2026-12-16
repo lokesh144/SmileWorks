@@ -8,7 +8,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
   return (
     <section className="surface-dark relative isolate overflow-hidden">
       <HeroBackdrop />
-      <div className="container-site relative pt-[calc(var(--header-height)+5rem)] pb-28">
+      <div className="container-site relative pt-[calc(var(--header-offset)+5rem)] pb-28">
         <h1 className="type-h1 text-white">Something went wrong.</h1>
         <p className="type-lead mt-6 max-w-xl text-copy-on-dark">
           We couldn&apos;t load this page. Please try again, or return to the home page.

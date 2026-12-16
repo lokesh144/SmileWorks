@@ -42,6 +42,10 @@ export const siteConfig = {
   contact: {
     email: optionalString(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     phone: optionalString(process.env.NEXT_PUBLIC_CONTACT_PHONE),
+    /** Short public location, e.g. "Kathmandu, Nepal". */
+    location: optionalString(process.env.NEXT_PUBLIC_CONTACT_LOCATION),
+    /** Availability with time zone, e.g. "Mon–Fri, 8:00 AM – 6:00 PM EST". */
+    hours: optionalString(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
     /** External scheduling link (e.g. Calendly). Only https URLs are accepted. */
     bookingUrl: optionalHttpsUrl(process.env.NEXT_PUBLIC_BOOKING_URL),
   },

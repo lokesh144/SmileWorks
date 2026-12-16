@@ -6,17 +6,17 @@ export type Faq = { question: string; answer: string };
 
 export const servicesFaqs: ReadonlyArray<Faq> = [
   {
-    question: "Do your team members provide clinical care or medical advice?",
+    question: "Why outsource healthcare and dental operations to Nepal ?",
     answer:
-      "No. SmileWorks Solutions provides administrative and business support only. Any clinical question, triage decision or treatment discussion is passed to your licensed dental team.",
+      "Nepal offers a talented, English-speaking young workforce, cost-effective operations, and a time zone that naturally supports overnight and extended-hours coverage for U.S. practices.",
   },
   {
-    question: "Which practice management software can your team work with?",
+    question: "What types of businesses does SmileWorks Solutions serve?",
     answer:
       "We'll ask about your current systems during the consultation. Compatibility, access method and any training needs are confirmed before work begins.",
   },
   {
-    question: "How is patient information protected?",
+    question: "Can SmileWorks handle both back-office operations and marketing?",
     answer:
       "Access arrangements, confidentiality commitments and data-handling procedures are discussed and agreed with your practice before any access to patient systems is granted, in line with the requirements that apply to your practice.",
   },
@@ -30,10 +30,17 @@ export const servicesFaqs: ReadonlyArray<Faq> = [
     answer:
       "Working hours are planned around your practice's schedule and time zone. Coverage is discussed during the consultation and confirmed in your proposal.",
   },
+];
+
+export const homeFaqs: ReadonlyArray<Faq> = [
+  servicesFaqs[0]!,
+  servicesFaqs[1]!,
+  servicesFaqs[2]!,
+  servicesFaqs[4]!,
   {
-    question: "How quickly can support begin?",
+    question: "Is the consultation really free?",
     answer:
-      "Timing depends on the role, scope and onboarding required. We'll outline a realistic timeline once we understand your needs.",
+      "Yes. The consultation is a no-obligation conversation to understand your practice and discuss whether our support is a good fit.",
   },
 ];
 

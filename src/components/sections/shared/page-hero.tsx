@@ -28,17 +28,17 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={cn("surface-dark relative isolate overflow-hidden", className)}>
-      <HeroBackdrop />
-      <div className="container-site relative grid gap-12 pt-[calc(var(--header-height)+4rem)] pb-20 md:pt-[calc(var(--header-height)+5.5rem)] md:pb-28 lg:grid-cols-12 lg:items-end">
+    <section className={cn("relative isolate overflow-hidden bg-white text-ink", className)}>
+      <PageHeroBackdrop />
+      <div className="container-site relative grid gap-12 pt-[calc(var(--header-offset)+4rem)] pb-20 md:pt-[calc(var(--header-offset)+5.5rem)] md:pb-28 lg:grid-cols-12 lg:items-end">
         <div className={cn(aside ? "lg:col-span-7" : "lg:col-span-10")}>
           <div className="hero-rise" style={delay(0)}>
-            <Eyebrow tone="dark">{eyebrow}</Eyebrow>
+            <Eyebrow tone="light">{eyebrow}</Eyebrow>
           </div>
-          <h1 className="type-h1 hero-rise mt-6 text-white" style={delay(90)}>
-            <HighlightedText text={title} tone="dark" />
+          <h1 className="type-h1 hero-rise mt-6 text-ink" style={delay(90)}>
+            <HighlightedText text={title} tone="light" />
           </h1>
-          <p className="type-lead hero-rise mt-6 max-w-2xl text-copy-on-dark" style={delay(180)}>
+          <p className="type-lead hero-rise mt-6 max-w-2xl text-copy" style={delay(180)}>
             {lead}
           </p>
           {children && (
@@ -57,13 +57,26 @@ export function PageHero({
   );
 }
 
+function PageHeroBackdrop() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-blue/[0.06] via-white to-white">
+      <div className="bg-grid-light absolute inset-0" />
+      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.14),transparent)] lg:motion-safe:animate-drift" />
+      <div className="absolute -bottom-1/2 -left-1/4 size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.06),transparent)]" />
+      <BrandMotif tone="blue" className="absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/3 text-blue lg:block" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-blue/20 to-transparent" />
+    </div>
+  );
+}
+
+/** Backdrop for dark hero surfaces (home hero, error page). */
 export function HeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="bg-grid-dark absolute inset-0" />
-      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(255_198_41/0.20),transparent)] lg:motion-safe:animate-drift" />
+      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.30),transparent)] lg:motion-safe:animate-drift" />
       <div className="absolute -bottom-1/2 -left-1/4 size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.06),transparent)]" />
-      <BrandMotif className="absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/3 text-white lg:block" />
+      <BrandMotif tone="blue" className="absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/3 text-white lg:block" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent" />
     </div>
   );

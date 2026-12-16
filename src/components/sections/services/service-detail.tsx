@@ -20,7 +20,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
         <Reveal className="lg:col-span-5">
           <div className="group lg:sticky lg:top-40">
             <div className="flex items-center gap-4">
-              <IconBadge icon={service.icon} size="lg" tone="gold" />
+              <IconBadge icon={service.icon} size="lg" tone="blue" />
               <span className="font-display text-sm font-extrabold tracking-[0.2em] text-ink/45">
                 {String(index + 1).padStart(2, "0")} / SERVICE
               </span>
@@ -28,13 +28,13 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
             <h2 id={headingId} className="type-h2 mt-7 text-ink">
               {service.title}
             </h2>
-            <p className="type-lead mt-5 text-copy">{service.description}</p>
-            {service.boundary && (
+            <p className="type-lead2 mt-5 text-copy">{service.description}</p>
+            {/* {service.boundary && (
               <p className="mt-6 flex gap-3 rounded-2xl border border-line bg-stone/70 p-4 text-sm leading-relaxed text-copy">
                 <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ink" />
                 {service.boundary}
               </p>
-            )}
+            )} */}
             <Button asChild variant="dark" className="mt-8">
               <Link href={`/contact?service=${service.id}`}>
                 Discuss this service
@@ -50,7 +50,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
             <ul className="mt-6 grid gap-3.5">
               {service.tasks.map((task) => (
                 <li key={task} className="flex gap-3 leading-relaxed text-ink/85">
-                  <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-gold text-ink">
+                  <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-blue text-white">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   {task}
@@ -59,7 +59,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
             </ul>
           </Reveal>
 
-          <Reveal className="surface-dark rounded-3xl p-7 md:p-9" delay={0.05}>
+          {/* <Reveal className="surface-dark rounded-3xl p-7 md:p-9" delay={0.05}>
             <h3 className="type-h3 text-white">A good fit for</h3>
             <ul className="mt-6 grid gap-3">
               {service.idealFor.map((item) => (
@@ -69,9 +69,9 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </Reveal> */}
 
-          <div>
+          {/* <div>
             <h3 className="sr-only">Practical benefits</h3>
             <StaggerGroup as="ul" className="grid gap-5 sm:grid-cols-3">
               {service.benefits.map((benefit) => (
@@ -84,7 +84,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
                 </StaggerItem>
               ))}
             </StaggerGroup>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

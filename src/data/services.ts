@@ -17,8 +17,12 @@ import {
  */
 export type Service = {
   id: string;
+  /** URL segment for the service page, e.g. /services/virtual-front-desk. */
+  slug: string;
   enabled: boolean;
   title: string;
+  /** Label used in the Services dropdown menu. */
+  navTitle: string;
   /** Shorter title used on the home page grid. */
   cardTitle: string;
   icon: LucideIcon;
@@ -30,23 +34,63 @@ export type Service = {
   boundary?: string;
 };
 
+export type Service2 = {
+  id: string;
+  enabled: boolean;
+  title: string;
+  /** Shorter title used on the home page grid. */
+  cardTitle: string;
+  icon: LucideIcon;
+  description: string;
+};
+
+const allServices2: ReadonlyArray<Service2> = [
+  {
+    id: "software-sop",
+    enabled: true,
+    title: "Your Software, Your SOPs",
+    cardTitle: "Your Software, Your SOPs",
+    icon: Headset,
+    description:
+      "Our specialists work directly inside your existing dental PMS, EHR, accounting ledger, and CRM—no forced migrations.",
+  },
+  {
+    id: "live-coverage",
+    enabled: true,
+    title: "Overnight & Live Coverage",
+    cardTitle: "Overnight & Live Coverage",
+    icon: BriefcaseBusiness,
+    description:
+      "Combine live U.S. business-hour front desk support with overnight insurance verification, claim follow-up, and bookkeeping.",
+  },
+  {
+    id: "reporting",
+    enabled: true,
+    title: "Transparent Reporting",
+    cardTitle: "Transparent Reporting",
+    icon: BriefcaseBusiness,
+    description:
+      "Receive clear daily and weekly summaries on claims worked, recalls booked, reconciliations completed, and campaign performance.",
+  },
+];
+
 const allServices: ReadonlyArray<Service> = [
   {
     id: "virtual-front-desk",
+    slug: "virtual-front-desk",
     enabled: true,
-    title: "Virtual Front Desk & Reception",
+    title: "Virtual Front Desk",
+    navTitle: "Virtual Front Desk",
     cardTitle: "Virtual Front Desk",
     icon: Headset,
     summary:
       "A friendly, professional first point of contact who answers calls, responds to enquiries and keeps your front office moving.",
     description:
-      "A remote receptionist works alongside your in-office team to handle routine communication, so patients get timely responses and your staff can focus on the people in the chair.",
+      "Dedicated first point of contact answering incoming calls, responding to patient enquiries, routing urgent messages, and keeping your front office moving smoothly during business and extended hours.",
     tasks: [
-      "Answer and route incoming calls using your scripts and escalation rules",
-      "Respond to web, email and messaging enquiries",
-      "Capture new-patient details and prepare intake paperwork",
-      "Manage voicemail and callback lists",
-      "Pass clinical or urgent questions straight to your team",
+      "Live inbound call answering & warm patient greeting",
+      "Urgent message routing & web chat/email triage",
+      "Business-hour & extended-hour US. coverage",
     ],
     idealFor: [
       "Practices missing calls during busy periods or lunch hours",
@@ -63,20 +107,20 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "appointment-scheduling",
+    slug: "appointment-patient-coordination",
     enabled: true,
-    title: "Appointment Scheduling & Confirmations",
+    title: "Appointment & Patient Coordination",
+    navTitle: "Appointment & Patient Coordination",
     cardTitle: "Appointment & Patient Coordination",
     icon: CalendarCheck,
     summary:
       "Organized schedules, timely confirmations and smooth rescheduling — coordinated around the way your practice books.",
     description:
-      "A dedicated coordinator manages the day-to-day work of keeping your schedule full and accurate, following your booking rules and provider preferences.",
+      "Organized schedules, timely appointment confirmations, smooth rescheduling, waitlist management, and CRM updates coordinated around the way your practice books.",
     tasks: [
-      "Book, reschedule and cancel appointments in your system",
-      "Send and follow up on appointment confirmations",
-      "Work short-notice lists to help fill openings",
-      "Coordinate patient reminders and pre-visit information",
-      "Keep schedule notes and patient contact details up to date",
+      "Provider-specific block scheduling & confirmations",
+      "Cancellation fill-ins & active waitlist management",
+      "Real-time PMS & patient CRM updates",
     ],
     idealFor: [
       "Practices with frequent last-minute changes",
@@ -91,20 +135,20 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "patient-recall",
+    slug: "patient-recall-reactivation",
     enabled: true,
     title: "Patient Recall & Reactivation",
+    navTitle: "Patient Recall & Reactivation",
     cardTitle: "Patient Recall & Reactivation",
     icon: RefreshCcw,
     summary:
       "Thoughtful, consistent outreach that reminds patients when they're due and welcomes overdue patients back.",
     description:
-      "Recall work is easy to postpone when the day gets busy. A recall specialist works your lists methodically so patients receive friendly, well-timed reminders.",
+      "Thoughtful, consistent outreach via phone, SMS, and email that reminds patients when they are due for hygiene or check-ups and welcomes overdue patients back into your chairs.",
     tasks: [
-      "Work recall and overdue-patient lists by phone, email or text",
-      "Follow up on unscheduled treatment as directed by your team",
-      "Record outreach attempts and outcomes in your system",
-      "Update contact preferences and patient details",
-      "Share simple progress summaries with your practice",
+      "Multi-channel recall via phone, SMS, and email",
+      "Overdue hygiene & unscheduled treatment follow-up",
+      "Weekly chair-utilization & reactivation reporting",
     ],
     idealFor: [
       "Practices with a growing backlog of overdue patients",
@@ -119,20 +163,20 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "billing-insurance",
+    slug: "dental-billing-insurance-support",
     enabled: true,
-    title: "Dental Billing & Insurance Coordination",
-    cardTitle: "Dental Billing & Insurance Support",
+    title: "Dental Billing & Insurance Support (Healthcare RCM)",
+    navTitle: "Dental Billing & Insurance Support",
+    cardTitle: "Dental Billing & Insurance Support (Healthcare RCM)",
     icon: ReceiptText,
     summary:
-      "Organized support for eligibility checks, claim follow-up and patient account administration.",
+      "Organized support for eligibility checks, claim follow-up, revenue cycle management, and patient account administration",
     description:
-      "Billing support helps keep insurance and account tasks moving. Work follows your practice's policies, with financial decisions and approvals remaining under your oversight.",
+      "End-to-end Healthcare Revenue Cycle Management (ROM): insurance eligibility checks, claim preparation and submission, claim follow-up, denial resolution, payment posting, and patient account administration.",
     tasks: [
-      "Verify insurance eligibility and benefits ahead of appointments",
-      "Prepare and submit claims according to your practice's process",
-      "Follow up on outstanding or delayed claims",
-      "Post payments and help reconcile patient accounts",
-      "Prepare patient statements and answer routine billing questions",
+      "Overnight next-day insurance eligibility & breakdown checks",
+      "Clean claim submission, aging AR follow-up & denial appeals",
+      "ERA/EOB payment posting & patient billing reconciliation",
     ],
     idealFor: [
       "Practices with a backlog of unresolved claims",
@@ -149,20 +193,20 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "admin-finance",
+    slug: "admin-finance-support",
     enabled: true,
-    title: "Administrative, Accounting & Payroll Assistance",
+    title: "Administrative & Finance Support",
+    navTitle: "Admin & Finance Support",
     cardTitle: "Administrative & Finance Support",
     icon: BriefcaseBusiness,
     summary:
       "Reliable help with the back-office work that keeps a practice organized — documents, data entry, bookkeeping and payroll preparation.",
     description:
-      "Administrative assistants take on structured, repeatable tasks so practice owners and managers can spend more time leading the team.",
+      "Reliable back-office operations that keep your practice organized — document management, data entry, daily accounting and bookkeeping, reconciliations, and payroll preparation.",
     tasks: [
-      "Data entry, document management and records organization",
-      "Accounts payable and receivable support",
-      "Bookkeeping assistance and report preparation",
-      "Payroll preparation for review by your accountant or manager",
-      "Vendor, supply and calendar coordination",
+      "Daily bookkeeping, AP/AR tracking & bank reconciliations",
+      "Payroll preparation & vendor invoice organization",
+      "Structured document indexing & clean data entry",
     ],
     idealFor: [
       "Owners and managers spending evenings on paperwork",
@@ -179,20 +223,20 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "marketing-it",
+    slug: "marketing-technical-support",
     enabled: true,
-    title: "Marketing & IT Support",
+    title: "Marketing & Technical Support",
+    navTitle: "Marketing & Technical Support",
     cardTitle: "Marketing & Technical Support",
     icon: Megaphone,
     summary:
-      "Practical help with your online presence, patient communications and everyday technical tasks.",
+      "Practical help with your online presence, patient communications, practice software solutions, Google/Meta Ads, SEO, websites, graphic design, video, and everyday technical tasks.",
     description:
-      "Support for the digital side of your practice — keeping content fresh, reviews organized and day-to-day technology tasks under control.",
+      "Practical growth and tech support: selling and supporting practice software solutions, Google Ads, Meta Ads, SEO, websites, social media management, graphic design, video editing, and everyday technical tasks.",
     tasks: [
-      "Prepare social media posts and patient newsletters for approval",
-      "Update website content and online business listings",
-      "Monitor and organize patient reviews for your team's response",
-      "Basic software administration, user set-up and troubleshooting",
-      "Coordinate with your existing IT or marketing vendors",
+      "Practice software solutions, CRM & technical helpdesk",
+      "Google Ads, Meta Ads, local SEO & website updates",
+      "Graphic design, social media & patient video editing",
     ],
     idealFor: [
       "Practices with an inconsistent online presence",
@@ -208,10 +252,18 @@ const allServices: ReadonlyArray<Service> = [
 ];
 
 export const services: ReadonlyArray<Service> = allServices.filter((service) => service.enabled);
+export const services2: ReadonlyArray<Service2> =
+  allServices2.filter((service) => service.enabled);
 
 export const serviceScopeNote =
   "Service scope is agreed with each practice. Tasks listed are examples of support that can be arranged and depend on the role, your systems and the terms of your engagement.";
 
 export function getServiceById(id: string): Service | undefined {
   return services.find((service) => service.id === id);
+}
+export function getServiceBySlug(slug: string): Service | undefined {
+  return services.find((service) => service.slug === slug);
+}
+export function getService2ById(id: string): Service2 | undefined {
+  return services2.find((service) => service.id === id);
 }

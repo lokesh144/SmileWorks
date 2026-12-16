@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { MotionProvider } from "@/components/animations/motion-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { hasTopbar } from "@/components/layout/topbar";
 import { JsonLd } from "@/components/sections/shared/json-ld";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
@@ -39,14 +40,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="en" data-topbar={hasTopbar ? "" : undefined} className={`${manrope.variable} ${inter.variable}`}>
       <body>
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         <a
           href="#main-content"
-          className="sr-only z-[100] rounded-full bg-gold px-5 py-3 font-display font-bold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-100 rounded-full bg-gold px-5 py-3 font-display font-bold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to main content
         </a>

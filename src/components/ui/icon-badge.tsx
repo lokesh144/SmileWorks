@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 /** Rounded icon tile. Animates (lift + tilt) when inside a `.group` that is hovered or focused. */
 export function IconBadge({
   icon: Icon,
-  tone = "light",
+  tone = "lightv2",
   size = "md",
   className,
 }: {
   icon: LucideIcon;
-  tone?: "light" | "dark" | "gold";
+  tone?: "light" | "lightv2" | "dark" | "gold" | "blue";
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
@@ -22,8 +22,10 @@ export function IconBadge({
         size === "md" && "size-12 rounded-2xl [&_svg]:size-5",
         size === "lg" && "size-14 rounded-2xl [&_svg]:size-6",
         tone === "light" && "border-gold/40 bg-gold/15 text-ink group-hover:bg-gold",
+        tone === "lightv2" && "border-blue/40 bg-blue/15 text-ink group-hover:text-white group-hover:bg-blue",
         tone === "dark" && "border-white/10 bg-white/[0.06] text-gold group-hover:bg-gold group-hover:text-ink",
         tone === "gold" && "border-gold bg-gold text-ink",
+        tone === "blue" && "border-blue bg-blue text-ink",
         className,
       )}
     >

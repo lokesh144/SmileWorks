@@ -4,6 +4,7 @@ const pages = [
   { path: "/", heading: /your practice deserves more than just support/i },
   { path: "/services", heading: /the right support for every part of your practice/i },
   { path: "/about", heading: /behind every great practice is a great support team/i },
+  { path: "/ourteam", heading: /the people behind smileworks/i },
   { path: "/pricing", heading: /flexible support\. clear conversations\. better value/i },
   { path: "/contact", heading: /let's build a better way to work/i },
 ];

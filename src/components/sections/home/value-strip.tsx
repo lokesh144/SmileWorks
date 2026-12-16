@@ -5,7 +5,7 @@ import { valueProps } from "@/data/home";
 export function ValueStrip() {
   return (
     <section aria-labelledby="values-heading" className="border-b border-line bg-paper">
-      <div className="container-site py-12 md:py-14">
+      <div className="mx-auto max-w-342 py-12 md:py-14">
         <h2 id="values-heading" className="sr-only">
           What SmileWorks offers
         </h2>

@@ -18,17 +18,17 @@ export function HowItWorks() {
           align="center"
           eyebrow="How it works"
           title="Getting started is [simple]."
-          lead="Three clear steps from first conversation to a support team that works the way your practice does."
+          lead="From your initial discovery call to daily overnight execution in Pokhara and Kathmandu, onboarding is structured around your practice software and schedule."
         />
         <ProcessTimeline steps={howItWorks} tone="dark" className="mt-16 md:mt-20" />
-        <div className="mt-16 flex justify-center">
+        {/* <div className="mt-16 flex justify-center">
           <Button asChild variant="outline-light">
             <Link href={ctas.pricing.href}>
               {ctas.pricing.label}
               <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
-        </div>
+        </div> */}
       </div>
     </Section>
   );

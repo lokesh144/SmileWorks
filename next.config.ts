@@ -39,7 +39,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
     localPatterns: [
       { pathname: "/brand/**", search: "" },
-      { pathname: "/images/**", search: "" },    ],
+      { pathname: "/images/**", search: "" },
+      { pathname: "/teams/**", search: "" },
+    ],
     qualities: [75, 90],
     dangerouslyAllowSVG: false,
   },

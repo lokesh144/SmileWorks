@@ -17,38 +17,39 @@ import {
 type IconItem = { icon: LucideIcon; title: string; text: string };
 
 export const hero = {
-  eyebrow: "Smarter support. Stronger dental practices.",
+  //eyebrow: "Smarter support. Stronger dental practices.",
+  eyebrow: "FDI-Registered BPO in Nepal",
   /** Words wrapped in [brackets] are highlighted in gold. */
-  heading: "Your Practice Deserves [More] Than Just [Support].",
-  lead: "Reliable remote professionals helping dental practices simplify operations, strengthen patient relationships and grow with confidence.",
+  // heading: "Your Practice Deserves [More] Than Just [Support].",
+  heading: "BPO from Nepal Built for U.S. Healthcare & Dental Practices",
+  lead: "We help your practice run smoothly by taking care of the work behind the scenes—from Healthcare RCM and accounting to practice software and digital marketing—so your team can focus on patients and growth.",
   floatingLabels: ["Patient Coordination", "Billing Support", "Dedicated Teams"],
 } as const;
 
 export const valueProps: ReadonlyArray<IconItem> = [
   {
     icon: UsersRound,
-    title: "Dedicated Team Support",
-    text: "Professionals who learn your practice and work as part of your team.",
+    title: "FDI-Registered in Nepal",
+    text: "Structured for international compliance, transparency, and long-term U.S. client partnerships.",
   },
   {
     icon: SlidersHorizontal,
-    title: "Flexible Solutions",
-    text: "Support shaped around your hours, workflows and priorities.",
+    title: "Pokhara & Kathmandu Teams",
+    text: "Dual—city talent hubs delivering reliable, English-speaking operational support.",
   },
   {
     icon: HeartHandshake,
-    title: "Patient-Focused Service",
-    text: "Warm, professional communication that reflects your standards.",
+    title: "Overnight & Extended-Hours",
+    text: "Our time zone works in your favor-wake up to completed claims, updated books, and confirmed schedules.",
   },
   {
     icon: Workflow,
-    title: "Streamlined Operations",
-    text: "Clear processes that help everyday tasks run smoothly.",
+    title: "Cost-Effective Scale",
+    text: "Reduce administrative overhead without compromising accuracy or patient experience.",
   },
 ];
 
 export const whySmileWorks = {
-  eyebrow: "Why SmileWorks",
   heading: "Support that feels like part of your practice.",
   lead: "We focus on the work behind the scenes so your in-office team can focus on patients. Every engagement is built around the way your practice already works.",
   points: [
@@ -82,16 +83,20 @@ export const whySmileWorks = {
 
 export const howItWorks: ReadonlyArray<{ title: string; text: string }> = [
   {
-    title: "Tell Us Your Needs",
-    text: "Book a free consultation and walk us through your practice, your challenges and where support would make the biggest difference.",
+    title: "Book a Consultation",
+    text: "Tell us about your practice, current bottlenecks, and growth goals.",
   },
   {
-    title: "Find the Right Support",
-    text: "We recommend the right roles, hours and scope, then prepare a clear proposal for your review.",
+    title: "Custom Workflow Plan",
+    text: "We design a tailored BPO plan covering the exact services, hours, and software your practice uses.",
   },
   {
-    title: "Work Better Together",
-    text: "Your support professional is onboarded to your workflows, with regular check-ins as the partnership grows.",
+    title: "Seamless Onboarding",
+    text: "Our trained teams in Pokhara and Kathmandu integrate into your systems with clear communication channels.",
+  },
+  {
+    title: "Ongoing Support & Growth",
+    text: "Enjoy consistent behind-the-scenes execution, transparent reporting, and a team dedicated to keeping everyone smiling",
   },
 ];
 

@@ -11,13 +11,12 @@ import { services } from "@/data/services";
 export function ServicesGrid() {
   return (
     <Section tone="white" aria-labelledby="services-heading">
-      <div className="container-site">
+      <div className="max-w-342 mx-auto">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="services-heading"
-            eyebrow="Core services"
-            title="Support for every part of your [front office] and beyond."
-            lead="Choose focused help in one area or combine services into a team that fits the way your practice works."
+            title="Comprehensive Back-Office & [Growth Support] for Your Practice"
+            lead="Whether you run a single dental office or a multi-location healthcare group, SmileWorks Solutions integrates seamlessly with your daily workflows."
           />
           <Button asChild variant="outline" className="self-start lg:self-auto">
             <Link href={ctas.services.href}>
@@ -42,7 +41,7 @@ export function ServicesGrid() {
                 <p className="mt-3 flex-1 leading-relaxed text-copy">{service.summary}</p>
                 <Link
                   href={`/services#${service.id}`}
-                  className="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-bold text-ink underline decoration-gold decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:rounded-3xl after:content-['']"
+                  className="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-bold text-ink underline decoration-blue decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:rounded-3xl after:content-['']"
                 >
                   Learn more<span className="sr-only"> about {service.cardTitle}</span>
                 </Link>

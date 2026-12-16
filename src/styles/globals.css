@@ -12,6 +12,7 @@
   --color-ink-soft: #1b1b1a;
   --color-graphite: #262624;
   --color-gold: #ffc629;
+  --color-blue: #0251B0;
   --color-gold-soft: #ffe08a;
   --color-gold-deep: #e5aa00;
   --color-paper: #f8f8f6;
@@ -101,9 +102,9 @@
   --card-foreground: #111111;
   --popover: #ffffff;
   --popover-foreground: #111111;
-  --primary: #111111;
+  --primary: #2E3F6D;
   --primary-foreground: #ffffff;
-  --secondary: #f2f2ef;
+  --secondary: #7186BB;
   --secondary-foreground: #111111;
   --muted: #f2f2ef;
   --muted-foreground: #4a4a45;
@@ -115,8 +116,15 @@
   --ring: #111111;
   /* Focus indicator color; dark surfaces switch it to gold. */
   --focus: #111111;
-  --header-height: 4.5rem;
+  --header-height: 5rem;
+  --topbar-height: 0px;
+  /* Space reserved at the top of heroes for the fixed header and topbar. */
+  --header-offset: calc(var(--header-height) + var(--topbar-height));
   color-scheme: light;
+}
+
+html[data-topbar] {
+  --topbar-height: 2.25rem;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -153,8 +161,8 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-primary);
+    color: var(--color-white);
   }
   :focus-visible {
     outline: 2px solid var(--focus);
@@ -176,13 +184,19 @@
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
+@utility container-site2 {
+  width: 100%;
+  max-width: 82rem; /* 1312px */
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 1.5vw, 2rem);
+}
 
 @utility section-y {
   padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
 }
 
 @utility surface-dark {
-  --focus: var(--color-gold);
+  --focus: var(--color-blue);
   background-color: var(--color-ink);
   color: #ffffff;
   color-scheme: dark;
@@ -191,7 +205,7 @@
 @utility type-display {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 1.1rem + 5.6vw, 4.9rem);
+  font-size: clamp(2.5rem, 1.1rem + 4.6vw, 4.0rem);
   line-height: 1.02;
   letter-spacing: -0.04em;
 }
@@ -221,8 +235,13 @@
 }
 
 @utility type-lead {
-  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  font-size: clamp(0.95rem, 0.98rem + 0.4vw, 1.2rem);
   line-height: 1.65;
+}
+
+@utility type-lead2 {
+  font-size: clamp(0.95rem, 0.7rem + 0.3vw, 1rem);
+  line-height: 1.55;
 }
 
 @utility type-eyebrow {
@@ -238,6 +257,15 @@
   background-image:
     linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Fine blue grid used behind light inner-page heroes. */
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(2 81 176 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(2 81 176 / 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
 }

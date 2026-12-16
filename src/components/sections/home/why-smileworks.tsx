@@ -61,9 +61,9 @@ function PartnershipCard() {
         <PartnerNode icon={Building2} label="Your in-office team" />
         <div className="relative flex flex-1 items-center justify-center">
           <span className="absolute inset-x-0 top-1/2 h-px bg-linear-to-r from-white/10 via-gold to-white/10" />
-          <span className="relative grid size-16 place-items-center rounded-2xl border border-white/10 bg-ink sm:size-20">
+          {/* <span className="relative grid size-16 place-items-center rounded-2xl border border-white/10 bg-ink sm:size-20">
             <Image src={brand.assets.markOnDark} alt="" width={295} height={201} className="w-10 sm:w-12" />
-          </span>
+          </span> */}
         </div>
         <PartnerNode icon={Headset} label="Your SmileWorks support" />
       </div>
