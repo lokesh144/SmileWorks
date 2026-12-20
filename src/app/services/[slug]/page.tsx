@@ -11,10 +11,13 @@ import { buildMetadata } from "@/lib/seo";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
+/** Slugs that have their own folder in src/app/services/ and must not be generated here. */
+const dedicatedPages = new Set(["virtual-front-desk", "appointment-patient-coordination","dental-billing-insurance"]);
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return services.filter((service) => !dedicatedPages.has(service.slug)).map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {

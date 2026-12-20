@@ -151,7 +151,7 @@ export function ConsultationForm({
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-gold text-ink">
           <CircleCheck aria-hidden="true" className="size-8" strokeWidth={1.75} />
         </span>
-        <h2 className="type-h3 mt-6 text-ink">Thank you — your request has been sent.</h2>
+        <h2 className="type-h3 mt-6 text-blue">Thank you — your request has been sent.</h2>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-copy">
           We&apos;ve received your consultation request and will be in touch using the details you provided.
         </p>

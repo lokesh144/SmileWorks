@@ -37,13 +37,13 @@ export function HomeHero() {
       {/* <HeroBackdrop /> */}
       <div className="container-site relative grid items-center gap-14 pt-[calc(var(--header-offset)+3.5rem)] pb-20 md:pt-[calc(var(--header-offset)+5rem)] md:pb-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <div className="hero-rise" style={delay(0)}>
+          {/* <div className="hero-rise" style={delay(0)}>
             <Eyebrow tone="light">{hero.eyebrow}</Eyebrow>
-          </div>
-          <h1 id="hero-heading" className="type-display hero-rise mt-7" style={delay(100)}>
-            <HighlightedText text={hero.heading} tone="dark" />
+          </div> */}
+          <h1 id="hero-heading" className="type-display hero-rise mt-7 text-blue" style={delay(100)}>
+            <HighlightedText text={hero.heading} tone="lightv2" />
           </h1>
-          <p className="type-lead hero-rise mt-7 max-w-xl" style={delay(200)}>
+          <p className="type-lead hero-rise mt-7 max-w-xl text-ink" style={delay(200)}>
             {hero.lead}
           </p>
           <div className="hero-rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(300)}>

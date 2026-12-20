@@ -23,7 +23,7 @@ export function Outcomes() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <IconBadge icon={item.icon} />
-                <h3 className="type-h3 mt-6 text-ink">{item.title}</h3>
+                <h3 className="type-h3 mt-6 text-blue">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-copy">{item.text}</p>
               </div>
             </StaggerItem>

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { MotionProvider } from "@/components/animations/motion-provider";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { hasTopbar } from "@/components/layout/topbar";
@@ -10,8 +12,35 @@ import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
 import "@/styles/globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const helveticaNeue = localFont({
+  src: [
+    {
+      path: "../fonts/helvetica-neue-lt-pro/HelveticaNeueLTPro-Roman.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/helvetica-neue-lt-pro/HelveticaNeueLTPro-Md.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/helvetica-neue-lt-pro/HelveticaNeueLTPro-Bd.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-helvetica-neue",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.url,
@@ -28,22 +57,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#2E3F6D",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   // Reading request headers renders every page per request so the CSP nonce
   // set in src/proxy.ts can be applied to Next.js scripts.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="en" data-topbar={hasTopbar ? "" : undefined} className={`${manrope.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      data-topbar={hasTopbar ? "" : undefined}
+      className={`${plexSans.variable} ${helveticaNeue.variable}`}
+    >
       <body>
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>
+            {"[data-reveal]{opacity:1!important;transform:none!important}"}
+          </style>
         </noscript>
         <a
           href="#main-content"
@@ -57,6 +94,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {children}
           </main>
           <SiteFooter />
+          <BackToTop />
         </MotionProvider>
         <JsonLd data={organizationJsonLd()} nonce={nonce} />
       </body>

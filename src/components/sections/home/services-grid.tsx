@@ -37,7 +37,7 @@ export function ServicesGrid() {
                     className="size-5 text-ink/30 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
                   />
                 </div>
-                <h3 className="type-h3 mt-7 text-ink">{service.cardTitle}</h3>
+                <h3 className="type-h3 mt-7 text-blue">{service.cardTitle}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-copy">{service.summary}</p>
                 <Link
                   href={`/services#${service.id}`}

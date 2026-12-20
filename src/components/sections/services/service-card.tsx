@@ -28,7 +28,7 @@ export function ServiceCard({ service, index, className }: { service: Service; i
         </span>
       </div>
 
-      <h3 id={headingId} className="type-h3 mt-7 text-ink">
+      <h3 id={headingId} className="type-h3 mt-7 text-blue">
         {service.title}
       </h3>
       <p className="mt-3 leading-relaxed text-copy">{service.description}</p>
@@ -48,7 +48,7 @@ export function ServiceCard({ service, index, className }: { service: Service; i
       </div>
 
       <Link
-        href={`/contact?service=${service.id}`}
+        href={`/services/${service.id}`}
         className="mt-8 inline-flex w-fit items-center gap-2 rounded-full font-display text-sm font-bold text-blue underline decoration-blue/30 decoration-2 underline-offset-[6px] transition-colors hover:decoration-blue"
       >
         Discuss this service<span className="sr-only">: {service.title}</span>
@@ -66,7 +66,7 @@ export function ServiceCard2({ service, index, className }: { service: Service2;
       id={service.id}
       aria-labelledby={headingId}
       className={cn(
-        "group card-lift relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-3xl border border-line bg-white p-7 hover:border-blue/30 md:p-9",
+        "group card-lift relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-xl border border-line bg-white p-5 hover:border-blue/30 md:p-7",
         className,
       )}
     >
@@ -82,7 +82,7 @@ export function ServiceCard2({ service, index, className }: { service: Service2;
         </span> */}
       </div>
 
-      <h3 id={headingId} className="type-h3 mt-7 text-ink">
+      <h3 id={headingId} className="type-h3 mt-7 text-blue">
         {service.title}
       </h3>
       <p className="mt-3 leading-relaxed text-copy">{service.description}</p>

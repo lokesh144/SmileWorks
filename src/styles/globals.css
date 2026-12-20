@@ -8,29 +8,38 @@
 /* ------------------------------------------------------------------------ */
 
 @theme {
-  --color-ink: #111111;
-  --color-ink-soft: #1b1b1a;
-  --color-graphite: #262624;
-  --color-gold: #ffc629;
-  --color-blue: #0251B0;
-  --color-gold-soft: #ffe08a;
-  --color-gold-deep: #e5aa00;
-  --color-paper: #f8f8f6;
-  --color-stone: #f2f2ef;
-  --color-line: #e3e3de;
-  --color-line-dark: #2e2e2b;
+  /* Text */
+  --color-ink: #101018;
+  --color-ink-soft: #1b2440;
+  --color-graphite: #24335a;
+  /* Primary: buttons, headings accents, navbar, primary backgrounds. */
+  --color-blue: #2e3f6d;
+  --color-blue-deep: #24335a;
+  /* Secondary: accents, highlights, secondary buttons. The legacy "gold"
+     token names now carry the secondary palette. */
+  --color-gold: #7186bb;
+  --color-gold-soft: #a9b7da;
+  --color-gold-deep: #5a6fa6;
+  /* Supporting: light backgrounds, cards, sections. */
+  --color-paper: #e5edfa;
+  --color-stone: #d9e3f5;
+  --color-line: #d2dcee;
+  --color-line-dark: #3e4f7d;
   /* Body text tones that keep >= 4.5:1 contrast on their intended surface. */
-  --color-copy: #4a4a45;
-  --color-copy-on-dark: #b9b9b1;
+  --color-copy: #454a5e;
+  --color-copy-on-dark: #c9d3ea;
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Headings. Helvetica Neue LT Pro is a licensed font: it renders only where
+     installed until self-hosted files are added, then falls back to Helvetica
+     Neue / Helvetica / Arial. */
+  --font-display: var(--font-helvetica-neue), "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --shadow-card: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px -12px rgb(17 17 17 / 0.12);
-  --shadow-card-hover: 0 2px 4px rgb(17 17 17 / 0.05), 0 22px 44px -20px rgb(17 17 17 / 0.28);
-  --shadow-glow: 0 18px 50px -18px rgb(255 198 41 / 0.55);
+  --shadow-card: 0 1px 2px rgb(46 63 109 / 0.05), 0 8px 24px -12px rgb(46 63 109 / 0.16);
+  --shadow-card-hover: 0 2px 4px rgb(46 63 109 / 0.06), 0 22px 44px -20px rgb(46 63 109 / 0.32);
+  --shadow-glow: 0 18px 50px -18px rgb(46 63 109 / 0.5);
 
   --animate-rise: rise 0.9s var(--ease-out-expo) both;
   --animate-float: float 9s ease-in-out infinite;
@@ -67,7 +76,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ring: var(--ring);
@@ -97,25 +106,25 @@
 :root {
   --radius: 1rem;
   --background: #ffffff;
-  --foreground: #111111;
+  --foreground: #101018;
   --card: #ffffff;
-  --card-foreground: #111111;
+  --card-foreground: #101018;
   --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #2E3F6D;
+  --popover-foreground: #101018;
+  --primary: #2e3f6d;
   --primary-foreground: #ffffff;
-  --secondary: #7186BB;
-  --secondary-foreground: #111111;
-  --muted: #f2f2ef;
-  --muted-foreground: #4a4a45;
-  --accent: #ffc629;
-  --accent-foreground: #111111;
+  --secondary: #7186bb;
+  --secondary-foreground: #101018;
+  --muted: #e5edfa;
+  --muted-foreground: #454a5e;
+  --accent: #7186bb;
+  --accent-foreground: #101018;
   --destructive: #b42318;
-  --border: #e3e3de;
-  --input: #cfcfc8;
-  --ring: #111111;
-  /* Focus indicator color; dark surfaces switch it to gold. */
-  --focus: #111111;
+  --border: #d2dcee;
+  --input: #b9c6e0;
+  --ring: #2e3f6d;
+  /* Focus indicator color; dark surfaces switch it to the light secondary. */
+  --focus: #2e3f6d;
   --header-height: 5rem;
   --topbar-height: 0px;
   /* Space reserved at the top of heroes for the fixed header and topbar. */
@@ -147,7 +156,8 @@ html[data-topbar] {
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
+    /* IBM Plex Sans Medium for body text. */
+    font-weight: 500;
     overflow-x: clip;
   }
   h1,
@@ -195,35 +205,36 @@ html[data-topbar] {
   padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
 }
 
+/* Primary-colored surface (navbar drawer, footer, featured panels). */
 @utility surface-dark {
-  --focus: var(--color-blue);
-  background-color: var(--color-ink);
+  --focus: var(--color-gold-soft);
+  background-color: var(--color-blue);
   color: #ffffff;
   color-scheme: dark;
 }
 
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.5rem, 1.1rem + 4.6vw, 4.0rem);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 @utility type-h1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.375rem, 1.3rem + 4.4vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
 }
 
 @utility type-h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 @utility type-h3 {
@@ -231,7 +242,7 @@ html[data-topbar] {
   font-weight: 700;
   font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 @utility type-lead {
@@ -264,14 +275,14 @@ html[data-topbar] {
 /* Fine blue grid used behind light inner-page heroes. */
 @utility bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(2 81 176 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(2 81 176 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(46 63 109 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(46 63 109 / 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
 }
 
 @utility bg-dots-light {
-  background-image: radial-gradient(rgb(17 17 17 / 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(46 63 109 / 0.1) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 

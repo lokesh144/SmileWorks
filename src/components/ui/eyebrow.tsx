@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Small uppercase label. On light surfaces the text stays charcoal — gold is used only for the dot. */
+/** Small uppercase label. Text stays primary/white for contrast — the secondary color is used only for the dot. */
 export function Eyebrow({
   children,
   tone = "lightv2",
@@ -14,11 +14,11 @@ export function Eyebrow({
     <p
       className={cn(
         "type-eyebrow inline-flex items-center gap-2.5",
-        tone === "dark" ? "text-white" : "text-ink",
+        tone === "dark" ? "text-white" : "text-blue",
         className,
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-blue shadow-[0_0_0_4px_rgb(59_130_246/0.22)]" />
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-gold shadow-[0_0_0_4px_rgb(113_134_187/0.3)]" />
       {children}
     </p>
   );

@@ -87,7 +87,7 @@ export function ProcessTimeline({
               <span className="relative">{String(index + 1).padStart(2, "0")}</span>
             </span>
             <div className={cn(horizontal ? "pt-2 md:max-w-xs md:pt-4" : "pt-2.5")}>
-              <h3 className={cn("type-h3", dark ? "text-white" : "text-ink")}>
+              <h3 className={cn("type-h3", dark ? "text-white" : "text-blue")}>
                 <span className="sr-only">Step {index + 1}: </span>
                 {step.title}
               </h3>

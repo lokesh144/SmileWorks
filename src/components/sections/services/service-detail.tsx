@@ -25,7 +25,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
                 {String(index + 1).padStart(2, "0")} / SERVICE
               </span>
             </div>
-            <h2 id={headingId} className="type-h2 mt-7 text-ink">
+            <h2 id={headingId} className="type-h2 mt-7 text-blue">
               {service.title}
             </h2>
             <p className="type-lead2 mt-5 text-copy">{service.description}</p>
@@ -46,7 +46,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
 
         <div className="grid gap-5 lg:col-span-7">
           <Reveal className="rounded-3xl border border-line bg-white p-7 md:p-9">
-            <h3 className="type-h3 text-ink">What this role can help with</h3>
+            <h3 className="type-h3 text-blue">What this role can help with</h3>
             <ul className="mt-6 grid gap-3.5">
               {service.tasks.map((task) => (
                 <li key={task} className="flex gap-3 leading-relaxed text-ink/85">

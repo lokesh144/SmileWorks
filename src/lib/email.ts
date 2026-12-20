@@ -25,18 +25,18 @@ export function buildEnquiryNotification(enquiry: NormalizedEnquiry, reference: 
   const htmlRows = rows
     .map(
       ([label, value]) =>
-        `<tr><th align="left" style="padding:6px 16px 6px 0;color:#4a4a45;font-weight:600;vertical-align:top">${escapeHtml(label)}</th><td style="padding:6px 0;color:#111111">${escapeHtml(value)}</td></tr>`,
+        `<tr><th align="left" style="padding:6px 16px 6px 0;color:#454a5e;font-weight:600;vertical-align:top">${escapeHtml(label)}</th><td style="padding:6px 0;color:#101018">${escapeHtml(value)}</td></tr>`,
     )
     .join("");
   const htmlMessage = escapeHtml(enquiry.message).replace(/\n/g, "<br>");
 
-  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f8f8f6;font-family:Arial,Helvetica,sans-serif">
-<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;border:1px solid #e3e3de">
-<p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4a4a45">SmileWorks Solutions</p>
-<h1 style="margin:0 0 20px;font-size:20px;color:#111111">New consultation request</h1>
+  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#e5edfa;font-family:Arial,Helvetica,sans-serif">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;border:1px solid #d2dcee">
+<p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#454a5e">SmileWorks Solutions</p>
+<h1 style="margin:0 0 20px;font-size:20px;color:#2e3f6d">New consultation request</h1>
 <table role="presentation" style="border-collapse:collapse;font-size:14px">${htmlRows}</table>
-<h2 style="margin:24px 0 8px;font-size:15px;color:#111111">Message</h2>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#111111">${htmlMessage}</p>
+<h2 style="margin:24px 0 8px;font-size:15px;color:#2e3f6d">Message</h2>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#101018">${htmlMessage}</p>
 </div></body></html>`;
 
   const text = [

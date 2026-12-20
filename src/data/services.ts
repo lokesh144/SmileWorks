@@ -135,7 +135,7 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "patient-recall",
-    slug: "patient-recall-reactivation",
+    slug: "patient-recall-and-reactivation",
     enabled: true,
     title: "Patient Recall & Reactivation",
     navTitle: "Patient Recall & Reactivation",
@@ -163,7 +163,7 @@ const allServices: ReadonlyArray<Service> = [
   },
   {
     id: "billing-insurance",
-    slug: "dental-billing-insurance-support",
+    slug: "dental-billing-insurance",
     enabled: true,
     title: "Dental Billing & Insurance Support (Healthcare RCM)",
     navTitle: "Dental Billing & Insurance Support",

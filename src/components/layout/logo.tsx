@@ -25,12 +25,13 @@ export function Logo({
       <Image
         src={brand.assets.icon}
         alt=""
-        width={44}
-        height={44}
+        width={140}
+        height={140}
         loading="eager"
-        className="h-11 rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo)"
+        className="rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo)"
+        unoptimized
       />
-      <span className="flex flex-col leading-none" aria-hidden="true">
+      {/* <span className="flex flex-col leading-none" aria-hidden="true">
         <span className={cn("font-display text-[1.3rem] font-extrabold tracking-[-0.03em]", tone === "dark" ? "text-white" : "text-ink")}>
           Smile<span className="text-blue">Works</span>
         </span>
@@ -42,7 +43,7 @@ export function Logo({
         >
           SOLUTIONS
         </span>
-      </span>
+      </span> */}
     </Link>
   );
 }

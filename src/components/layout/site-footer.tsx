@@ -25,7 +25,7 @@ export function SiteFooter() {
             </p>
             {/* <Link
               href={ctas.consultation.href}
-              className="mt-8 inline-flex items-center gap-2 rounded-sm font-display font-bold text-gold transition-colors hover:text-gold-soft"
+              className="mt-8 inline-flex items-center gap-2 rounded-sm font-display font-bold text-gold-soft transition-colors hover:text-white"
             >
               {ctas.consultation.label}
               <ArrowUpRight aria-hidden="true" className="size-4" />

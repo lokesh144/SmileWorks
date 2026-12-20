@@ -41,7 +41,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
       <section aria-labelledby="form-heading" className="section-y bg-paper">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="rounded-[28px] border border-line bg-white p-6 shadow-(--shadow-card) sm:p-8 md:p-10 lg:col-span-7">
-            <h2 id="form-heading" className="type-h3 text-ink">
+            <h2 id="form-heading" className="type-h3 text-blue">
               Book a free consultation
             </h2>
             <p className="mt-2 mb-8 text-copy">It only takes a couple of minutes.</p>

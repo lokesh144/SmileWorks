@@ -24,7 +24,7 @@ export function HomeFaq({ faqs }: { faqs: ReadonlyArray<Faq> }) {
             {/* <Reveal className="surface-dark relative mt-10 overflow-hidden rounded-3xl p-7 sm:p-8">
               <div
                 aria-hidden="true"
-                className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(255_198_41/0.28),transparent)]"
+                className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(113_134_187/0.3),transparent)]"
               />
               <span className="relative grid size-11 place-items-center rounded-2xl bg-gold text-ink">
                 <MessageCircleQuestion aria-hidden="true" className="size-5" />

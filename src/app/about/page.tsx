@@ -31,7 +31,7 @@ export default function AboutPage() {
         eyebrow="About SmileWorks"
         title="Behind Every Great Practice Is a Great [Support Team]."
         lead="We help dental practices run smoothly by providing dependable remote professionals who care about your patients, your team and your goals."
-        aside={<MarkShowcase />}
+        // aside={<MarkShowcase />}
       >
         <Magnetic>
           <Button asChild size="lg">

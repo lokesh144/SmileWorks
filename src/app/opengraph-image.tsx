@@ -21,7 +21,7 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "radial-gradient(circle at 85% 10%, rgba(255,198,41,0.28), #111111 55%)",
+          background: "radial-gradient(circle at 85% 10%, rgba(113,134,187,0.45), #2E3F6D 55%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -31,14 +31,14 @@ export default async function OpenGraphImage() {
           <img src={markSrc} width={118} height={80} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>
-              Smile<span style={{ color: "#FFC629" }}>Works</span>
+              Smile<span style={{ color: "#A9B7DA" }}>Works</span>
             </div>
             <div style={{ fontSize: 16, letterSpacing: 8, color: "rgba(255,255,255,0.7)" }}>SOLUTIONS</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", flexWrap: "wrap", fontSize: 8, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 940 }}>
-            Your Practice Deserves More Than Just&nbsp;<span style={{ color: "#FFC629" }}>Support.</span>
+            Your Practice Deserves More Than Just&nbsp;<span style={{ color: "#A9B7DA" }}>Support.</span>
           </div>
           <div style={{ fontSize: 26, color: "rgba(255,255,255,0.75)" }}>
             Dedicated remote professionals for dental practices.

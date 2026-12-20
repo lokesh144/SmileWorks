@@ -42,7 +42,7 @@ function AccordionTrigger({
         {children}
         <span
           aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white transition-[background-color,border-color,transform] duration-300 ease-(--ease-soft) group-hover/trigger:border-ink/30 group-data-[state=open]/trigger:rotate-45 group-data-[state=open]/trigger:border-black group-data-[state=open]/trigger:bg-white"
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white transition-[background-color,border-color,transform] duration-300 ease-(--ease-soft) group-hover/trigger:border-blue/40 group-data-[state=open]/trigger:rotate-45 group-data-[state=open]/trigger:border-blue group-data-[state=open]/trigger:bg-blue group-data-[state=open]/trigger:text-white"
         >
           <Plus className="size-4" />
         </span>

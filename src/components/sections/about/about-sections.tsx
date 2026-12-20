@@ -19,7 +19,7 @@ export function MarkShowcase() {
   return (
     <div className="relative mx-auto max-w-md rounded-[28px] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-10">
       <div className="relative grid aspect-[4/3] place-items-center">
-        <div aria-hidden="true" className="absolute inset-6 rounded-full bg-[radial-gradient(closest-side,rgb(255_198_41/0.25),transparent)]" />
+        <div aria-hidden="true" className="absolute inset-6 rounded-full bg-[radial-gradient(closest-side,rgb(113_134_187/0.3),transparent)]" />
         <Image
           src={brand.assets.markOnDark}
           alt="The SmileWorks Solutions brand mark"
@@ -69,7 +69,7 @@ export function MissionVision() {
               }
             >
               <IconBadge icon={item.icon} tone={index === 0 ? "dark" : "light"} size="lg" className={index === 1 ? "border-ink/15 bg-white/50" : undefined} />
-              <h2 className={`type-h3 mt-8 ${index === 0 ? "text-white" : "text-ink"}`}>{item.title}</h2>
+              <h2 className={`type-h3 mt-8 ${index === 0 ? "text-white" : "text-blue"}`}>{item.title}</h2>
               <p className={`type-lead mt-3 ${index === 0 ? "text-copy-on-dark" : "text-ink/85"}`}>{item.text}</p>
             </div>
           </StaggerItem>
@@ -106,7 +106,7 @@ export function MarkMeaning() {
           <StaggerGroup as="ol" className="mt-10 space-y-6">
             {symbolism.map((item, index) => (
               <StaggerItem as="li" key={item.title} className="flex gap-5">
-                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-extrabold text-gold">
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue font-display text-sm font-extrabold text-white">
                   {index + 1}
                 </span>
                 <div>
@@ -140,7 +140,7 @@ export function Values() {
               <div className="group h-full rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-gold/40 hover:bg-white/[0.06]">
                 <IconBadge icon={value.icon} tone="dark" size="lg" />
                 <h3 className="type-h3 mt-7 text-white">{value.title}</h3>
-                <p className="type-eyebrow mt-2 text-gold">{value.tagline}</p>
+                <p className="type-eyebrow mt-2 text-gold-soft">{value.tagline}</p>
                 <p className="mt-4 leading-relaxed text-copy-on-dark">{value.text}</p>
               </div>
             </StaggerItem>
@@ -210,7 +210,7 @@ export function Philosophy() {
                 <span aria-hidden="true" className="font-display text-4xl font-extrabold text-ink/10">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="type-h3 mt-4 text-ink">{item.title}</h3>
+                <h3 className="type-h3 mt-4 text-blue">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-copy">{item.text}</p>
               </div>
             </StaggerItem>
@@ -241,7 +241,7 @@ export function Leadership() {
                   className="mb-6 aspect-square w-full rounded-2xl object-cover"
                 />
               )}
-              <h3 className="type-h3 text-ink">{person.name}</h3>
+              <h3 className="type-h3 text-blue">{person.name}</h3>
               <p className="mt-1 text-sm font-semibold text-copy">{person.role}</p>
               <p className="mt-4 leading-relaxed text-copy">{person.bio}</p>
             </li>

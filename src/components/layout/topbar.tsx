@@ -44,7 +44,7 @@ export function Topbar({ hidden }: { hidden: boolean }) {
                 {phone && (
                   <a
                     href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                    className="inline-flex items-center gap-2 font-semibold text-white transition-colors duration-300 hover:text-gold"
+                    className="inline-flex items-center gap-2 font-semibold text-white transition-colors duration-300 hover:text-gold-soft"
                   >
                     <Phone aria-hidden="true" className="size-3.5 shrink-0" />
                     <span className="sr-only">Call us: </span>
@@ -54,7 +54,7 @@ export function Topbar({ hidden }: { hidden: boolean }) {
                 {email && (
                   <a
                     href={`mailto:${email}`}
-                    className="hidden items-center gap-2 font-semibold text-white transition-colors duration-300 hover:text-gold sm:inline-flex"
+                    className="hidden items-center gap-2 font-semibold text-white transition-colors duration-300 hover:text-gold-soft sm:inline-flex"
                   >
                     <Mail aria-hidden="true" className="size-3.5 shrink-0" />
                     <span className="sr-only">Email: </span>

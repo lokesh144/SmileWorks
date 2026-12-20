@@ -155,7 +155,7 @@ The supplied brand board is stored at `brand-source/smileworks-brand-board.jpg`.
 - `public/brand/smileworks-mark-light.png` / `-dark.png` — transparent marks for dark/light backgrounds
 - `src/app/icon.png`, `src/app/apple-icon.png` — favicons
 
-The wordmark is set in type (Manrope) to match the board. **These are raster derivatives of a 1024px board, not production masters.** When official vector (SVG) or high-resolution PNG logo files are available, replace the files above with the same names (or update `src/config/brand.ts`).
+The wordmark is set in the heading font to match the board. **These are raster derivatives of a 1024px board, not production masters.** When official vector (SVG) or high-resolution PNG logo files are available, replace the files above with the same names (or update `src/config/brand.ts`).
 
 ### Imagery
 
@@ -202,7 +202,7 @@ tests/                    unit (Vitest) and e2e (Playwright)
 
 ## 9. Performance and accessibility notes
 
-- Fonts are self-hosted through `next/font` (Manrope for headings, Inter for body text). There are no third-party requests at page load.
+- Body text uses IBM Plex Sans Medium, self-hosted through `next/font`, so there are no third-party font requests at page load. Headings use Helvetica Neue LT Pro, a licensed font: until its web font files are added to the project, visitors see Helvetica Neue, Helvetica or Arial, depending on what their device has installed.
 - Hero entrance animations are CSS-only, so the LCP heading paints without waiting for hydration. Scroll reveals use Motion's `LazyMotion` (`domAnimation`).
 - All motion respects `prefers-reduced-motion`. A `<noscript>` rule keeps revealed content visible without JavaScript.
 - Accessibility features: skip link, landmark navigation, `aria-current` on the active link, and a Radix dialog mobile menu (focus trap, Escape to close, focus return). The accordion uses correct ARIA state, form errors are linked with `aria-describedby`, and gold is never used for small text on light backgrounds.

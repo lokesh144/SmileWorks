@@ -38,7 +38,7 @@ export function WhySmileWorks() {
             >
               <IconBadge icon={point.icon} size="lg" />
               <div>
-                <h3 className="type-h3 text-ink">{point.title}</h3>
+                <h3 className="type-h3 text-blue">{point.title}</h3>
                 <p className="mt-2 max-w-xl leading-relaxed text-copy">{point.text}</p>
               </div>
             </StaggerItem>
@@ -74,7 +74,7 @@ function PartnershipCard() {
 function PartnerNode({ icon: Icon, label }: { icon: typeof Building2; label: string }) {
   return (
     <div className="flex w-24 flex-col items-center gap-3 text-center sm:w-28">
-      <span className="grid size-12 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-gold">
+      <span className="grid size-12 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-gold-soft">
         <Icon className="size-5" strokeWidth={1.75} />
       </span>
       <span className="text-xs leading-snug font-semibold text-white/85">{label}</span>

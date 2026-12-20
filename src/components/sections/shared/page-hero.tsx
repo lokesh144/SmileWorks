@@ -35,7 +35,7 @@ export function PageHero({
           <div className="hero-rise" style={delay(0)}>
             <Eyebrow tone="light">{eyebrow}</Eyebrow>
           </div>
-          <h1 className="type-h1 hero-rise mt-6 text-ink" style={delay(90)}>
+          <h1 className="type-h1 hero-rise mt-6 text-blue" style={delay(90)}>
             <HighlightedText text={title} tone="light" />
           </h1>
           <p className="type-lead hero-rise mt-6 max-w-2xl text-copy" style={delay(180)}>
@@ -61,8 +61,8 @@ function PageHeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-blue/[0.06] via-white to-white">
       <div className="bg-grid-light absolute inset-0" />
-      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.14),transparent)] lg:motion-safe:animate-drift" />
-      <div className="absolute -bottom-1/2 -left-1/4 size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.06),transparent)]" />
+      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(113_134_187/0.22),transparent)] lg:motion-safe:animate-drift" />
+      <div className="absolute -bottom-1/2 -left-1/4 size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(46_63_109/0.06),transparent)]" />
       <BrandMotif tone="blue" className="absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/3 text-blue lg:block" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-blue/20 to-transparent" />
     </div>
@@ -74,7 +74,7 @@ export function HeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="bg-grid-dark absolute inset-0" />
-      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.30),transparent)] lg:motion-safe:animate-drift" />
+      <div className="absolute -top-1/3 -right-1/4 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(113_134_187/0.30),transparent)] lg:motion-safe:animate-drift" />
       <div className="absolute -bottom-1/2 -left-1/4 size-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.06),transparent)]" />
       <BrandMotif tone="blue" className="absolute top-1/2 -right-40 hidden w-[620px] -translate-y-1/3 text-white lg:block" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent" />

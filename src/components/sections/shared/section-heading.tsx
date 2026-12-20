@@ -23,7 +23,7 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
-      <h2 id={id} className={cn("type-h2 mt-5", tone === "dark" ? "text-white" : "text-ink")}>
+      <h2 id={id} className={cn("type-h2 mt-5", tone === "dark" ? "text-white" : "text-blue")}>
         <HighlightedText text={title} tone={tone} />
       </h2>
       {lead && (

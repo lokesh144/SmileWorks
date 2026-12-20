@@ -49,7 +49,7 @@ export function TeamMemberCard({
 
       <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
         <div className="min-w-0">
-          <h3 className="type-h3 text-ink">{member.name}</h3>
+          <h3 className="type-h3 text-blue">{member.name}</h3>
           <p className="mt-1.5 text-sm font-medium leading-snug text-copy">{member.title}</p>
         </div>
 

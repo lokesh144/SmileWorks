@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
             {privacyNotice.sections.map((section) => (
               <section key={section.heading} aria-labelledby={slug(section.heading)}>
-                <h2 id={slug(section.heading)} className="type-h3 text-ink">
+                <h2 id={slug(section.heading)} className="type-h3 text-blue">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
             {!approved && (
               <section aria-labelledby="pending-review" className="rounded-3xl border border-dashed border-ink/25 bg-paper p-7">
-                <h2 id="pending-review" className="type-h3 text-ink">
+                <h2 id="pending-review" className="type-h3 text-blue">
                   Details to be confirmed by SmileWorks Solutions
                 </h2>
                 <ul className={listClass}>

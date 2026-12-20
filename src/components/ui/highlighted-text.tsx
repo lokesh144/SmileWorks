@@ -2,9 +2,10 @@ import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Renders text where [bracketed] words are highlighted. Use gold only on
- * dark surfaces or at large display sizes; on light surfaces the highlight
- * becomes a gold underline so text contrast is preserved.
+ * Renders text where [bracketed] words are highlighted.
+ * - dark: light secondary text, for primary-colored surfaces.
+ * - light: secondary-colored underline, safe at any text size on white.
+ * - lightv2: secondary-colored text, for large display headings on white only.
  */
 export function HighlightedText({
   text,
@@ -26,9 +27,10 @@ export function HighlightedText({
           <span
             key={index}
             className={cn(
-              tone === "dark"
-                ? "text-[#7186BB]"
-                : "bg-[linear-gradient(transparent_62%,rgb(113_134_187/0.35)_62%,rgb(113_134_187/0.35)_92%,transparent_92%)] px-0.5"
+              tone === "dark" && "text-gold-soft",
+              tone === "lightv2" && "text-gold",
+              tone === "light" &&
+                "bg-[linear-gradient(transparent_62%,rgb(113_134_187/0.35)_62%,rgb(113_134_187/0.35)_92%,transparent_92%)] px-0.5"
             )}
           >
             {match[1]}

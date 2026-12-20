@@ -65,21 +65,21 @@ export function EngagementOptions() {
                 aria-labelledby={`${engagement.id}-title`}
                 className={cn(
                   "card-lift relative flex h-full flex-col rounded-[28px] border p-8 md:p-9",
-                  engagement.featured ? "surface-dark border-ink" : "border-line bg-white",
+                  engagement.featured ? "surface-dark border-blue" : "border-line bg-white",
                 )}
               >
                 {engagement.featured && (
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_80%_0%,rgb(255_198_41/0.22),transparent_55%)]" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_80%_0%,rgb(113_134_187/0.3),transparent_55%)]" />
                 )}
                 <p
                   className={cn(
                     "type-eyebrow relative inline-flex self-start rounded-full border px-3 py-1.5 text-[0.65rem]",
-                    engagement.featured ? "border-gold/40 text-gold" : "border-line text-ink",
+                    engagement.featured ? "border-gold-soft/40 text-gold-soft" : "border-line text-ink",
                   )}
                 >
                   Engagement option
                 </p>
-                <h3 id={`${engagement.id}-title`} className={cn("type-h3 relative mt-6", engagement.featured ? "text-white" : "text-ink")}>
+                <h3 id={`${engagement.id}-title`} className={cn("type-h3 relative mt-6", engagement.featured ? "text-white" : "text-blue")}>
                   {engagement.title}
                 </h3>
                 <p className={cn("relative mt-3 leading-relaxed", engagement.featured ? "text-copy-on-dark" : "text-copy")}>
@@ -138,7 +138,7 @@ export function ComparisonTable() {
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">Comparison of SmileWorks engagement options. All inclusions are subject to agreement.</caption>
             <thead>
-              <tr className="bg-ink text-white">
+              <tr className="bg-blue text-white">
                 <th scope="col" className="w-1/4 p-5 font-display text-sm font-bold lg:p-6">
                   <span className="sr-only">Feature</span>
                 </th>
@@ -170,7 +170,7 @@ export function ComparisonTable() {
         <ul className="mt-10 space-y-4 md:hidden">
           {engagements.map((engagement, column) => (
             <li key={engagement.id} className="rounded-3xl border border-line bg-white p-6">
-              <h3 className="type-h3 text-ink">{engagement.title}</h3>
+              <h3 className="type-h3 text-blue">{engagement.title}</h3>
               <dl className="mt-4 divide-y divide-line">
                 {comparisonRows.map((row) => (
                   <div key={row.label} className="grid gap-1 py-3">

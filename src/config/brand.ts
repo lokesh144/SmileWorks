@@ -4,16 +4,19 @@
  */
 export const brand = {
   colors: {
-    charcoal: "#111111",
-    gold: "#FFC629",
+    /** Buttons, headings, navbar, primary backgrounds. */
+    primary: "#2E3F6D",
+    /** Accents, highlights, secondary buttons. */
+    secondary: "#7186BB",
+    /** Light backgrounds, cards, sections. */
+    supporting: "#E5EDFA",
+    /** Main body text. */
+    text: "#101018",
     white: "#FFFFFF",
-    paper: "#F8F8F6",
-    stone: "#F2F2EF",
-    blue: "#0251B0",
   },
   assets: {
     /** Rounded app-icon mark, works on light and dark surfaces. */
-    icon: "/brand/new/smileworks logo 3.png",
+    icon: "/brand/v2/smileworks logo 2.png",
     /** Transparent mark for dark backgrounds (white + gold). */
     markOnDark: "/brand/smileworks-mark-light.png",
     /** Transparent mark for light backgrounds (charcoal + gold). */

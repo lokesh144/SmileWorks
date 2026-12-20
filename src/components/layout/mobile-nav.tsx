@@ -42,7 +42,7 @@ export function MobileNav({ pathname, scrolled }: { pathname: string; scrolled: 
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-full gap-0 overflow-y-auto border-l border-white/10 p-0 sm:max-w-md surface-dark bg-black/70"
+        className="w-full gap-0 overflow-y-auto border-l border-white/10 bg-blue p-0 sm:max-w-md surface-dark"
       >
         <div className="flex h-18 items-center px-5">
           <Logo tone="dark" onNavigate={() => setOpen(false)} />
@@ -65,14 +65,14 @@ export function MobileNav({ pathname, scrolled }: { pathname: string; scrolled: 
                     className="animate-in fill-mode-both fade-in slide-in-from-right-6 border-b border-white/10 duration-500"
                     style={{ animationDelay: `${120 + index * 60}ms` }}
                   >
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center justify-between gap-3 text-white">
                       <SheetClose asChild>
                         <Link
                           href={link.href}
                           aria-current={pathname === link.href ? "page" : undefined}
                           className={cn(
-                            "flex-1 py-4 font-display text-2xl font-bold tracking-[-0.02em] text-white/85 transition-colors",
-                            active && "text-secondary",
+                            "flex-1 py-4 font-display text-2xl font-bold tracking-[-0.02em] transition-colors",
+                            active ? "text-white underline underline-offset-4" : "text-white/85 hover:text-white",
                           )}
                         >
                           {link.label}
@@ -84,7 +84,7 @@ export function MobileNav({ pathname, scrolled }: { pathname: string; scrolled: 
                         aria-controls={submenuId}
                         aria-label={`${expanded ? "Hide" : "Show"} ${link.label} pages`}
                         onClick={() => setOpenSubmenu(expanded ? null : link.href)}
-                        className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                        className="grid size-10 place-items-center rounded-full border border-white/15 transition-colors hover:bg-white/10 hover:text-white"
                       >
                         <ChevronDown
                           aria-hidden="true"
@@ -101,7 +101,7 @@ export function MobileNav({ pathname, scrolled }: { pathname: string; scrolled: 
                               <Link
                                 href={child.href}
                                 aria-current={childActive ? "page" : undefined}
-                                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white aria-[current=page]:text-secondary"
+                                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white aria-[current=page]:text-white aria-[current=page]:underline underline-offset-4"
                               >
                                 <span aria-hidden="true" className="h-px w-3 shrink-0 bg-white/30" />
                                 {child.label}
@@ -125,12 +125,12 @@ export function MobileNav({ pathname, scrolled }: { pathname: string; scrolled: 
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className="group flex items-center justify-between border-b border-white/10 py-4 font-display text-2xl font-bold tracking-[-0.02em] text-white/85 transition-colors hover:text-white aria-[current=page]:text-secondary"
+                      className="group flex items-center justify-between border-b border-white/10 py-4 font-display text-2xl font-bold tracking-[-0.02em] text-white/85 transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline underline-offset-4"
                     >
                       {link.label}
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="size-5 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary"
+                        className="size-5 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                       />
                     </Link>
                   </SheetClose>

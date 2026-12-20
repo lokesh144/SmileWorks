@@ -28,12 +28,12 @@ export function CtaSection({
       <div className="relative isolate overflow-hidden rounded-[28px] border border-blue/15 bg-white text-ink md:rounded-[36px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-blue/[0.07] via-white to-blue/[0.04]">
           <div className="bg-grid-light absolute inset-0" />
-          <div className="absolute -bottom-1/2 left-1/2 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(2_81_176/0.16),transparent)]" />
+          <div className="absolute -bottom-1/2 left-1/2 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(113_134_187/0.24),transparent)]" />
           <BrandMotif tone="blue" className="absolute -top-24 -left-24 hidden w-[420px] text-blue md:block" />
         </div>
         <Reveal className="container-site flex flex-col items-center py-20 text-center md:py-28">
           {/* <Eyebrow tone="dark">{eyebrow}</Eyebrow> */}
-          <h2 id="cta-heading" className="type-h2 mt-6 max-w-3xl text-ink">
+          <h2 id="cta-heading" className="type-h2 mt-6 max-w-3xl text-blue">
             <HighlightedText text={title} tone="light" />
           </h2>
           <p className="type-lead mt-5 max-w-2xl text-copy">{lead}</p>
