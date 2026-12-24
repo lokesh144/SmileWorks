@@ -32,7 +32,7 @@ export function SiteHeader() {
     <header
       data-scrolled={scrolled ? "true" : "false"}
       className={cn(
-        "fixed inset-x-0 top-3 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-soft) mx-26 rounded-lg",
+        "fixed inset-x-0 top-3 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-soft) mx-6 md:mx-26 rounded-lg",
         scrolled
           ? "border-line/80 bg-white/90 shadow-[0_10px_30px_-20px_rgb(17_17_17/0.35)] backdrop-blur-xl backdrop-saturate-150"
           : "border-transparent bg-transparent [--focus:var(--color-blue)]",
@@ -42,7 +42,7 @@ export function SiteHeader() {
       <div
         className={cn(
           "container-site flex items-center justify-between gap-4 transition-[height] duration-500 ease-(--ease-soft)",
-          scrolled ? "h-18" : "h-(--header-height)",
+          scrolled ? "h-15 md:h-18" : "h-(--header-height)",
         )}
       >
         <Logo tone={"light"} />

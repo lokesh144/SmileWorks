@@ -22,15 +22,15 @@ export function Logo({
       aria-label={`${siteConfig.name} — home`}
       className={cn("group inline-flex items-center gap-3 rounded-xl", className)}
     >
-      <Image
-        src={brand.assets.icon}
-        alt=""
-        width={140}
-        height={140}
-        loading="eager"
-        className="rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo)"
-        unoptimized
-      />
+    <Image
+  src={tone === "dark" ? brand.assets.iconDark : brand.assets.icon}
+  alt=""
+  width={140}
+  height={140}
+  loading="eager"
+  className="w-[110px] h-auto md:w-[140px] rounded-[11px] transition-transform duration-500 ease-(--ease-out-expo)"
+  unoptimized
+/>
       {/* <span className="flex flex-col leading-none" aria-hidden="true">
         <span className={cn("font-display text-[1.3rem] font-extrabold tracking-[-0.03em]", tone === "dark" ? "text-white" : "text-ink")}>
           Smile<span className="text-blue">Works</span>

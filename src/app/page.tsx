@@ -5,6 +5,7 @@ import { HomeFaq } from "@/components/sections/home/home-faq";
 import { HomeHero } from "@/components/sections/home/home-hero2";
 import { HowItWorks, HowItWorksv2 } from "@/components/sections/home/how-it-works";
 import { Outcomes } from "@/components/sections/home/outcomes";
+import { QuoteCollage } from "@/components/sections/home/quote-collage";
 import { ServicesGrid } from "@/components/sections/home/services-grid";
 import { SocialProof } from "@/components/sections/home/testimonials";
 import { UniqueEdge } from "@/components/sections/home/unique-edge";
@@ -30,12 +31,13 @@ export default function HomePage() {
       <DentalHighlights/>
       <UniqueEdge/>
       <GrowthSupport/>
+      <QuoteCollage/>
       {/* <ServicesGrid /> */}
       {/* <WhySmileWorks /> */}
       <HowItWorksv2 />
       {/* <Outcomes /> */}
       {/* <SocialProof testimonials={testimonials} /> */}
-      <ClientsStrip />
+      {/* <ClientsStrip /> */}
       <HomeFaq faqs={homeFaqs} />
       <CtaSection />
     </>

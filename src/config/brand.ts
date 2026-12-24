@@ -17,6 +17,7 @@ export const brand = {
   assets: {
     /** Rounded app-icon mark, works on light and dark surfaces. */
     icon: "/brand/v2/smileworks logo 2.png",
+    iconDark: "/brand/v2/smileworks logo 7Small.png",
     /** Transparent mark for dark backgrounds (white + gold). */
     markOnDark: "/brand/smileworks-mark-light.png",
     /** Transparent mark for light backgrounds (charcoal + gold). */
