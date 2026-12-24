@@ -19,20 +19,20 @@ import { cn } from "@/lib/utils";
  */
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(true);
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 12);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+  // useEffect(() => {
+  //   const update = () => setScrolled(window.scrollY > 12);
+  //   update();
+  //   window.addEventListener("scroll", update, { passive: true });
+  //   return () => window.removeEventListener("scroll", update);
+  // }, []);
 
   return (
     <header
       data-scrolled={scrolled ? "true" : "false"}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-soft)",
+        "fixed inset-x-0 top-3 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-(--ease-soft) mx-26 rounded-lg",
         scrolled
           ? "border-line/80 bg-white/90 shadow-[0_10px_30px_-20px_rgb(17_17_17/0.35)] backdrop-blur-xl backdrop-saturate-150"
           : "border-transparent bg-transparent [--focus:var(--color-blue)]",

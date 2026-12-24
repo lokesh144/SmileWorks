@@ -8,7 +8,7 @@ import { isActivePath } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const itemClass =
-  "group/nav inline-flex h-8 items-center gap-1.5 px-4 text-[1.05rem] font-medium text-blue transition-colors duration-300";
+  "group/nav inline-flex h-8 items-center gap-1.5 px-4 text-[1.05rem] font-normal text-blue transition-colors duration-300";
 
 /**
  * Link label with an underline that draws in from the left on hover and
@@ -22,7 +22,7 @@ function NavLabel({ label, active }: { label: string; active: boolean }) {
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-1 left-0 h-[2px] w-full origin-right bg-blue transition-transform duration-300 ease-[cubic-bezier(0.25,0,0.4,1)] motion-reduce:transition-none",
+          "absolute -bottom-1 left-0 h-[2px] w-full origin-right bg-blue/50 transition-transform duration-300 ease-[cubic-bezier(0.25,0,0.4,1)] motion-reduce:transition-none",
           "group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 group-data-[state=open]/nav:origin-left group-data-[state=open]/nav:scale-x-100",
           active ? "scale-x-100" : "scale-x-0",
         )}

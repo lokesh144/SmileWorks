@@ -1,10 +1,13 @@
 import { ClientsStrip } from "@/components/sections/home/clients-strip";
+import { DentalHighlights } from "@/components/sections/home/dental-highlights";
+import { GrowthSupport } from "@/components/sections/home/growth-support";
 import { HomeFaq } from "@/components/sections/home/home-faq";
-import { HomeHero } from "@/components/sections/home/home-hero";
-import { HowItWorks } from "@/components/sections/home/how-it-works";
+import { HomeHero } from "@/components/sections/home/home-hero2";
+import { HowItWorks, HowItWorksv2 } from "@/components/sections/home/how-it-works";
 import { Outcomes } from "@/components/sections/home/outcomes";
 import { ServicesGrid } from "@/components/sections/home/services-grid";
 import { SocialProof } from "@/components/sections/home/testimonials";
+import { UniqueEdge } from "@/components/sections/home/unique-edge";
 import { ValueStrip } from "@/components/sections/home/value-strip";
 import { WhySmileWorks } from "@/components/sections/home/why-smileworks";
 import { CtaSection } from "@/components/sections/shared/cta-section";
@@ -23,10 +26,13 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ValueStrip />
-      <ServicesGrid />
+      {/* <ValueStrip /> */}
+      <DentalHighlights/>
+      <UniqueEdge/>
+      <GrowthSupport/>
+      {/* <ServicesGrid /> */}
       {/* <WhySmileWorks /> */}
-      <HowItWorks />
+      <HowItWorksv2 />
       {/* <Outcomes /> */}
       {/* <SocialProof testimonials={testimonials} /> */}
       <ClientsStrip />
